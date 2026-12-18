@@ -1,0 +1,20 @@
+# Dependencias y build
+node_modules
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+
+# Variables de entorno y credenciales
+.env*
+!.env.example
+*.json
+
+# Nunca ignorar los JSON del proyecto
+!package.json
+!package-lock.json
+!tsconfig.json
+
+# Logs y sistema
+*.log
+.DS_Store
