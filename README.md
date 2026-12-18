@@ -4,10 +4,10 @@ App en Next.js (App Router) que recibe una carta, la responde con **Gemini en Ve
 
 ## Datos para la entrega del Día 12 — completar antes de entregar
 
-- **URL en producción:** `PENDIENTE` — se llena cuando Cloud Run responda en el proyecto nuevo.
-  Referencia del proyecto anterior, hoy caída (503/500 porque su cuenta de facturación está cerrada): `https://buzon-santa-177042044184.us-central1.run.app`
+- **URL en producción:** https://buzon-santa-26752302246.us-central1.run.app
+  (responde y guarda cartas; verificado el 18 dic 2026)
 - **Servicio de datos:** Cloud Firestore, modo Native, colección `cartas`
-- **Proyecto de Google Cloud:** `PENDIENTE` — se crea con el flujo de créditos del evento. El anterior era `gdp-event-5oloot`.
+- **Proyecto de Google Cloud:** `gdp-event-tne2qj` (proyecto del evento, cuenta de facturación temporal "GDP Event Credit: 12 Días de Gemini"). El anterior era `gdp-event-5oloot`.
 - **Modelo:** `gemini-3.7-flash`, ubicación `global`
 
 Los cuatro datos van también en el formulario del Día 12, cuando se abra.
@@ -80,6 +80,7 @@ npm run dev
 
 ## Notas
 
+- `maxOutputTokens` está en 2048 y no en 400: los modelos Gemini 3 gastan parte del presupuesto en razonamiento interno y con 400 la respuesta se cortaba a media frase.
 - Para cambiar de modelo, ajusta `GEMINI_MODEL` en `lib/santa.ts` o la variable de entorno del mismo nombre. El curso se mueve entre `gemini-3.7-flash` y `gemini-3.8-flash`; conviene confirmar cuál está disponible en la consola antes de desplegar.
 - "Cartas recientes" se refresca con el botón **Actualizar buzón**, no con polling, para no gastar lecturas de Firestore.
 - Las reglas de seguridad de Firestore pueden quedar cerradas: el navegador nunca habla con la base, todo pasa por el servidor de Next.js autenticado con IAM.

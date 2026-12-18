@@ -26,7 +26,7 @@ gcloud firestore databases create --location="$REGION" --type=firestore-native |
   echo "   (la base ya existía o hay que crearla desde la consola)"
 
 echo "== 3/5 Desplegando en Cloud Run"
-gcloud run deploy "$SERVICE" --source . --region "$REGION" --allow-unauthenticated \
+gcloud run deploy "$SERVICE" --source . --region "$REGION" --allow-unauthenticated --quiet \
   --update-env-vars "GOOGLE_CLOUD_PROJECT=$PROJECT_ID"
 
 echo "== 4/5 Dando roles/datastore.user a la cuenta de servicio de Cloud Run"

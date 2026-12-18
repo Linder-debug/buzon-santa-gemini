@@ -35,7 +35,7 @@ export async function POST(req: Request) {
       contents: `Carta de ${nombre || "un amigo"} desde ${ciudad || "algún lugar del mundo"}:\n\n${carta}`,
       config: {
         systemInstruction: SANTA_SYSTEM_PROMPT,
-        maxOutputTokens: 400,
+        maxOutputTokens: 2048,
       },
     });
 
